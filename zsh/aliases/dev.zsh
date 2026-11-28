@@ -49,18 +49,21 @@ alias awsmfa='awsmfa \
 alias codexl='CODEX_OSS_BASE_URL=http://127.0.0.1:11434/v1 codex --oss --local-provider ollama --model qwen3.8:27b-fast'
 
 # Qwen3.8-27B & pi エージェント一括起動環境 (tmux画面分割)
-# 左ペイン: llama-server (127.0.0.1:9931)
-# 右ペイン: pi エージェント (ヘルスチェック完了後に自動起動、プロンプト画面にフォーカス)
+# 上ペイン (20%): llama-server (127.0.0.1:9931)
+# run-local.sh server は起動前と稼働中に Ollama のモデルを外す。serve は止めない。
+# 下ペイン (80%): pi エージェント (ヘルスチェック完了後に自動起動、プロンプト画面にフォーカス)
+# pi は ~/.pi/agent のパッケージとスキルを読む。
+# run-local.sh pi はモデル検証用で、拡張とスキルを切っている。
 qwen-pi() {
     local session="qwen-pi"
     local model_dir="$HOME/models/qwen3.8-27b"
     local workdir="$PWD"
     local server_cmd="cd $model_dir && ./run-local.sh server; exec $SHELL"
-    local pi_cmd="echo 'Waiting for llama-server (127.0.0.1:9931)...'; until curl --noproxy '*' -fsS http://127.0.0.1:9931/health >/dev/null 2>&1; do sleep 1; done; echo 'llama-server is ready!'; $model_dir/run-local.sh pi; exec $SHELL"
+    local pi_cmd="echo 'Waiting for llama-server (127.0.0.1:9931)...'; until curl --noproxy '*' -fsS http://127.0.0.1:9931/health >/dev/null 2>&1; do sleep 1; done; echo 'llama-server is ready!'; cd $(printf %q "$workdir") && env NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost LLAMA_BASE_URL=http://127.0.0.1:9931 PI_OFFLINE=1 pi --offline --no-mcp --model llama.cpp/qwen3.8-pi --models llama.cpp/qwen3.8-pi --thinking off; exec \$SHELL"
 
     if [ -n "$TMUX" ]; then
         tmux new-window -n "qwen-pi" -c "$model_dir" "$server_cmd"
-        tmux split-window -h -c "$workdir" "$pi_cmd"
+        tmux split-window -v -l 80% -c "$workdir" "$pi_cmd"
         tmux select-pane -t 1
     else
         if tmux has-session -t "$session" 2>/dev/null; then
@@ -68,7 +71,7 @@ qwen-pi() {
             tmux attach-session -t "$session"
         else
             tmux new-session -d -s "$session" -c "$model_dir" "$server_cmd"
-            tmux split-window -h -t "$session" -c "$workdir" "$pi_cmd"
+            tmux split-window -v -l 80% -t "$session" -c "$workdir" "$pi_cmd"
             tmux select-pane -t "$session:0.1"
             tmux attach-session -t "$session"
         fi
