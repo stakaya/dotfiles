@@ -41,10 +41,13 @@ bash ./agents/distribute-agents-md.sh --help
 - Claude Code: `~/.claude/rules/AGENTS.md`
 - Codex: `~/.codex/AGENTS.md`
 - Grok Build: `~/.grok/AGENTS.md`
+- Antigravity: `~/.gemini/AGENTS.md`
+- pi agent: `~/.pi/agent/AGENTS.md`
+- OpenCode: `~/.config/opencode/AGENTS.md`
 
 プロジェクト側には次のファイルを配置します。既存ファイルがある場合は上書きせず、そのまま残します。
 
-- `AGENTS.md`（Claude Code、Codex、Cursor、Antigravity 向け）
+- `AGENTS.md`（Claude Code、Codex、Cursor、Antigravity、OpenCode 向け）
 - `.github/copilot-instructions.md`（Copilot 向け）
 
 新規作成するファイルには `PROJECT.stub.md` の内容が使われます。プロジェクト固有の設定は各ファイルに追記してください。
