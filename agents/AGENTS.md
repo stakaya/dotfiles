@@ -1,6 +1,6 @@
 # AGENTS.md
 
-コーディングエージェント（Claude Code / Codex / Grok Build / Cursor / Copilot / Antigravity など）向けの共通ルール。
+コーディングエージェント（Claude Code / Codex / Grok Build / Cursor / Copilot / Antigravity / Pi など）向けの共通ルール。
 書いてあることだけ守る。推測でルールを増やさない。
 
 ---
@@ -13,6 +13,7 @@
 - 日本語で書く。結論を先に。長い前置き・不要な謝罪はしない。
 - コードを書く前に、方針と触るファイルを短く示す。
 - 仕様が曖昧なら、推測で進めず先に質問する。
+- ユーザが反応しない場合はmacOS ログインキーチェーンのサービス`OPENCLAW_LEGACY_SLACK_WEBHOOK_URL`のURLに {"text":"${通知内容}"} を1回POSTする。
 
 ## タスク管理（todo.md）
 - 作業開始時に、プロジェクト直下（または指定場所）の `todo.md` を作る／更新する。
