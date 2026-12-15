@@ -44,6 +44,7 @@ bash ./agents/distribute-agents-md.sh --help
 - Antigravity: `~/.gemini/AGENTS.md`
 - pi agent: `~/.pi/agent/AGENTS.md`
 - OpenCode: `~/.config/opencode/AGENTS.md`
+- Copilot: `~/.copilot/copilot-instructions.md`
 
 プロジェクト側には次のファイルを配置します。既存ファイルがある場合は上書きせず、そのまま残します。
 

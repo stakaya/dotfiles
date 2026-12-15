@@ -20,6 +20,7 @@ usage() {
   Antigravity  → ~/.gemini/AGENTS.md
   pi agent     → ~/.pi/agent/AGENTS.md
   OpenCode     → ~/.config/opencode/AGENTS.md
+  Copilot      → ~/.copilot/copilot-instructions.md
 
 プロジェクト固有（追記用・未作成ならスタブを置く）:
   Claude Code/Codex/Cursor/Antigravity/OpenCode → <project>/AGENTS.md
@@ -91,6 +92,7 @@ copy_to "${HOME}/.grok/AGENTS.md"
 copy_to "${HOME}/.gemini/AGENTS.md"
 copy_to "${HOME}/.pi/agent/AGENTS.md"
 copy_to "${HOME}/.config/opencode/AGENTS.md"
+copy_to "${HOME}/.copilot/copilot-instructions.md"
 
 # --- プロジェクト固有（追記用） ---
 place_stub "$ROOT/AGENTS.md"
@@ -110,6 +112,7 @@ echo "  Grok Build  → ~/.grok/AGENTS.md"
 echo "  Antigravity → ~/.gemini/AGENTS.md"
 echo "  pi agent    → ~/.pi/agent/AGENTS.md"
 echo "  OpenCode    → ~/.config/opencode/AGENTS.md"
+echo "  Copilot     → ~/.copilot/copilot-instructions.md"
 echo "プロジェクト固有（既存は未上書き）:"
 echo "  $ROOT/AGENTS.md"
 echo "  $ROOT/.github/copilot-instructions.md"
