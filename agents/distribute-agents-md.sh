@@ -17,6 +17,7 @@ usage() {
   Claude Code  → ~/.claude/rules/AGENTS.md
   Codex        → ~/.codex/AGENTS.md
   Grok Build   → ~/.grok/AGENTS.md
+  Cursor       → ~/.cursor/rules/AGENTS.mdc（alwaysApply: true）
   Antigravity  → ~/.gemini/AGENTS.md
   pi agent     → ~/.pi/agent/AGENTS.md
   OpenCode     → ~/.config/opencode/AGENTS.md
@@ -67,6 +68,18 @@ copy_to() {
   echo "共通を書いた: $dest"
 }
 
+# Cursor は ~/.cursor/rules の .mdc だけを読む。frontmatter が無いファイルは捨てる。
+# alwaysApply: true にすると、全チャットに入る User Rule になる。
+copy_cursor_user_rule() {
+  local dest="${HOME}/.cursor/rules/AGENTS.mdc"
+  mkdir -p "$(dirname "$dest")"
+  {
+    printf '%s\n' '---' 'alwaysApply: true' '---' ''
+    cat "$SOURCE"
+  } > "$dest"
+  echo "共通を書いた: $dest"
+}
+
 # 未作成のときだけスタブを置く（既存のプロジェクト固有は守る）
 place_stub() {
   local dest="$1"
@@ -89,6 +102,7 @@ place_stub() {
 copy_to "${HOME}/.claude/rules/AGENTS.md"
 copy_to "${HOME}/.codex/AGENTS.md"
 copy_to "${HOME}/.grok/AGENTS.md"
+copy_cursor_user_rule
 copy_to "${HOME}/.gemini/AGENTS.md"
 copy_to "${HOME}/.pi/agent/AGENTS.md"
 copy_to "${HOME}/.config/opencode/AGENTS.md"
@@ -109,6 +123,7 @@ echo "共通:"
 echo "  Claude Code → ~/.claude/rules/AGENTS.md"
 echo "  Codex       → ~/.codex/AGENTS.md"
 echo "  Grok Build  → ~/.grok/AGENTS.md"
+echo "  Cursor      → ~/.cursor/rules/AGENTS.mdc"
 echo "  Antigravity → ~/.gemini/AGENTS.md"
 echo "  pi agent    → ~/.pi/agent/AGENTS.md"
 echo "  OpenCode    → ~/.config/opencode/AGENTS.md"

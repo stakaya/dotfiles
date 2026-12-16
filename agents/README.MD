@@ -41,6 +41,7 @@ bash ./agents/distribute-agents-md.sh --help
 - Claude Code: `~/.claude/rules/AGENTS.md`
 - Codex: `~/.codex/AGENTS.md`
 - Grok Build: `~/.grok/AGENTS.md`
+- Cursor: `~/.cursor/rules/AGENTS.mdc`（`alwaysApply: true` の User Rule）
 - Antigravity: `~/.gemini/AGENTS.md`
 - pi agent: `~/.pi/agent/AGENTS.md`
 - OpenCode: `~/.config/opencode/AGENTS.md`
@@ -58,3 +59,4 @@ bash ./agents/distribute-agents-md.sh --help
 - ホーム側の共通ファイルは上書きされるため、実行前に配布元と適用先を確認してください。
 - 配布元ファイルが見つからない場合、または指定したファイルが存在しない場合はエラーで終了します。
 - Claude Code は既存の `CLAUDE.md`、`CLAUDE.local.md`、`.claude/CLAUDE.md` があると、標準設定ではプロジェクトの `AGENTS.md` を読みません。両方を読み込むには Project instructions を `claude-md-and-agents-md` に設定してください。
+- Cursor の User Rules は `~/.cursor/rules` の `.mdc` だけを読みます。スクリプトは共通ルールを `alwaysApply: true` の frontmatter 付きで書きます。設定画面のアカウント同期テキストには書きません。

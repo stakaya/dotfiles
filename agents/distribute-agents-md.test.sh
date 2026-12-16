@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ホームを一時ディレクトリに向け、Copilot の共通配布先を確認する。
+# ホームを一時ディレクトリに向け、Copilot と Cursor の共通配布先を確認する。
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -16,12 +16,22 @@ printf 'common-rule\n' > "$SOURCE"
 
 help_text="$(bash "$SCRIPT" --help)"
 grep -q '~/.copilot/copilot-instructions.md' <<<"$help_text"
+grep -q '~/.cursor/rules/AGENTS.mdc' <<<"$help_text"
+
+expect_cursor() {
+  {
+    printf '%s\n' '---' 'alwaysApply: true' '---' ''
+    cat "$SOURCE"
+  } > "${TMP}/expected-cursor.mdc"
+  cmp -s "${TMP}/expected-cursor.mdc" "${HOME}/.cursor/rules/AGENTS.mdc"
+}
 
 bash "$SCRIPT" "$SOURCE" "$PROJECT" >/dev/null
 
 dest="${HOME}/.copilot/copilot-instructions.md"
 [[ -f "$dest" ]]
 cmp -s "$SOURCE" "$dest"
+expect_cursor
 [[ -f "$PROJECT/.github/copilot-instructions.md" ]]
 [[ -f "$PROJECT/AGENTS.md" ]]
 
@@ -30,6 +40,7 @@ printf 'project-specific\n' > "$PROJECT/.github/copilot-instructions.md"
 printf 'updated-common\n' > "$SOURCE"
 bash "$SCRIPT" "$SOURCE" "$PROJECT" >/dev/null
 cmp -s "$SOURCE" "$dest"
+expect_cursor
 grep -qx 'project-specific' "$PROJECT/.github/copilot-instructions.md"
 
 echo "ok"
