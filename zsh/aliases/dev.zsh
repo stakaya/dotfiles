@@ -48,6 +48,9 @@ alias awsmfa='awsmfa \
 # codex
 alias codexl='CODEX_OSS_BASE_URL=http://127.0.0.1:11434/v1 codex --oss --local-provider ollama --model qwen3.8:27b-fast'
 
+# llama-server のヘルスチェック待ち後にローカル pi エージェントを起動
+alias pi-local="echo 'Waiting for llama-server (127.0.0.1:9931)...'; until curl --noproxy '*' -fsS http://127.0.0.1:9931/health >/dev/null 2>&1; do sleep 1; done; echo 'llama-server is ready!'; env NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost LLAMA_BASE_URL=http://127.0.0.1:9931 PI_OFFLINE=1 pi --offline --no-mcp --model llama.cpp/qwen3.8-pi --models llama.cpp/qwen3.8-pi --thinking off"
+
 # Qwen3.8-27B & pi エージェント一括起動環境 (tmux画面分割)
 # 上ペイン (20%): llama-server (127.0.0.1:9931)
 # run-local.sh server は起動前と稼働中に Ollama のモデルを外す。serve は止めない。
@@ -59,7 +62,7 @@ qwen-pi() {
     local model_dir="$HOME/models/qwen3.8-27b"
     local workdir="$PWD"
     local server_cmd="cd $model_dir && ./run-local.sh server; exec $SHELL"
-    local pi_cmd="echo 'Waiting for llama-server (127.0.0.1:9931)...'; until curl --noproxy '*' -fsS http://127.0.0.1:9931/health >/dev/null 2>&1; do sleep 1; done; echo 'llama-server is ready!'; cd $(printf %q "$workdir") && env NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost LLAMA_BASE_URL=http://127.0.0.1:9931 PI_OFFLINE=1 pi --offline --no-mcp --model llama.cpp/qwen3.8-pi --models llama.cpp/qwen3.8-pi --thinking off; exec \$SHELL"
+    local pi_cmd="cd $(printf %q "$workdir") && { ${aliases[pi-local]}; }; exec \$SHELL"
 
     if [ -n "$TMUX" ]; then
         tmux new-window -n "qwen-pi" -c "$model_dir" "$server_cmd"
