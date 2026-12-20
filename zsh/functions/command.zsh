@@ -93,41 +93,6 @@ function gemini-cli() {
   printf "%s\n\n-----\n%s\n" "$instruction" "$body" | agy
 }
 
-# Local (pi)
-function pi-cli() {
-  # 使い方:
-  #   pi-cli "指示文"
-  #   cat input.md | pi-cli "指示文" > output.md
-  if [ $# -lt 1 ]; then
-    echo "Usage: pi-cli <instruction>" >&2
-    return 1
-  fi
-
-  if ! curl --noproxy '*' -fsS http://127.0.0.1:9931/health >/dev/null 2>&1; then
-    echo "Error: llama-server (127.0.0.1:9931) is not running." >&2
-    return 1
-  fi
-
-  local prompt="$*"
-  if [ ! -t 0 ]; then
-    local body
-    body="$(cat)"
-    if [ -n "$body" ]; then
-      prompt="$(printf "%s\n\n-----\n%s" "$prompt" "$body")"
-    fi
-  fi
-
-  NO_PROXY=127.0.0.1,localhost \
-  no_proxy=127.0.0.1,localhost \
-  LLAMA_BASE_URL=http://127.0.0.1:9931 \
-  PI_OFFLINE=1 \
-  pi --offline --no-mcp --no-session \
-     --model llama.cpp/qwen3.8-pi \
-     --models llama.cpp/qwen3.8-pi \
-     --thinking off \
-     -p -- "$prompt"
-}
-
 function xcode-nuke() {
   echo "⚠️  This will COMPLETELY reset Xcode environment."
   echo "   - DerivedData"

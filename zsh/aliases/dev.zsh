@@ -46,39 +46,7 @@ alias awsmfa='awsmfa \
 "$(oathtool --totp --base32 "$(security find-generic-password -a "$USER" -s "aws-mfa-secret" -w)")"'
 
 # codex
-alias codexl='CODEX_OSS_BASE_URL=http://127.0.0.1:11434/v1 codex --oss --local-provider ollama --model qwen3.8:27b-fast'
+alias codexl='OMLX_API_KEY="$(/usr/bin/python3 -c "import json,pathlib; print(json.loads(pathlib.Path.home().joinpath(\".omlx/settings.json\").read_text())[\"auth\"][\"api_key\"])")" codex --model Qwen4-35B-A3B-oQ3e-mtp -c model_provider=\"omlx\" -c model_catalog_json=\"$HOME/.codex/catalogs/models-qwen3-ollama.json\"'
 
-# llama-server のヘルスチェック待ち後にローカル pi エージェントを起動
-alias pi-local="echo 'Waiting for llama-server (127.0.0.1:9931)...'; until curl --noproxy '*' -fsS http://127.0.0.1:9931/health >/dev/null 2>&1; do sleep 1; done; echo 'llama-server is ready!'; env NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost LLAMA_BASE_URL=http://127.0.0.1:9931 PI_OFFLINE=1 pi --offline --no-mcp --model llama.cpp/qwen3.8-pi --models llama.cpp/qwen3.8-pi --thinking off"
-
-# Qwen3.8-27B & pi エージェント一括起動環境 (tmux画面分割)
-# 上ペイン (20%): llama-server (127.0.0.1:9931)
-# run-local.sh server は起動前と稼働中に Ollama のモデルを外す。serve は止めない。
-# 下ペイン (80%): pi エージェント (ヘルスチェック完了後に自動起動、プロンプト画面にフォーカス)
-# pi は ~/.pi/agent のパッケージとスキルを読む。
-# run-local.sh pi はモデル検証用で、拡張とスキルを切っている。
-qwen-pi() {
-    local session="qwen-pi"
-    local model_dir="$HOME/models/qwen3.8-27b"
-    local workdir="$PWD"
-    local server_cmd="cd $model_dir && ./run-local.sh server; exec $SHELL"
-    local pi_cmd="cd $(printf %q "$workdir") && { ${aliases[pi-local]}; }; exec \$SHELL"
-
-    if [ -n "$TMUX" ]; then
-        tmux new-window -n "qwen-pi" -c "$model_dir" "$server_cmd"
-        tmux split-window -v -l 80% -c "$workdir" "$pi_cmd"
-        tmux select-pane -t 1
-    else
-        if tmux has-session -t "$session" 2>/dev/null; then
-            echo "Session $session already exists. Attaching..."
-            tmux attach-session -t "$session"
-        else
-            tmux new-session -d -s "$session" -c "$model_dir" "$server_cmd"
-            tmux split-window -v -l 80% -t "$session" -c "$workdir" "$pi_cmd"
-            tmux select-pane -t "$session:0.1"
-            tmux attach-session -t "$session"
-        fi
-    fi
-}
-alias pil='qwen-pi'
-
+# oMLX のヘルスチェック待ち後にローカル pi エージェントを起動
+alias pil="echo 'Waiting for oMLX (127.0.0.1:8000)...'; until curl --noproxy '*' -fsS http://127.0.0.1:8000/health >/dev/null 2>&1; do sleep 1; done; echo 'oMLX is ready!'; env NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost PI_OFFLINE=1 pi --offline --no-mcp --model omlx/Qwen4-35B-A3B-oQ3e-mtp --models omlx/Qwen4-35B-A3B-oQ3e-mtp --thinking off"
