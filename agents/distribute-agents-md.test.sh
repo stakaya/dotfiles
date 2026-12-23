@@ -18,6 +18,10 @@ help_text="$(bash "$SCRIPT" --help)"
 grep -q '~/.copilot/copilot-instructions.md' <<<"$help_text"
 grep -q '~/.cursor/rules/AGENTS.mdc' <<<"$help_text"
 
+guide="$HOME/.config/agents/SUBAGENTS.md"
+grep -Fq '~/.config/agents/SUBAGENTS.md' <<<"$help_text"
+grep -Fq '~/.config/agents/SUBAGENTS.md' "$SCRIPT_DIR/AGENTS.md"
+
 expect_cursor() {
   {
     printf '%s\n' '---' 'alwaysApply: true' '---' ''
@@ -27,6 +31,7 @@ expect_cursor() {
 }
 
 bash "$SCRIPT" "$SOURCE" "$PROJECT" >/dev/null
+cmp "$SCRIPT_DIR/SUBAGENTS.md" "$guide"
 
 dest="${HOME}/.copilot/copilot-instructions.md"
 [[ -f "$dest" ]]
@@ -37,10 +42,14 @@ expect_cursor
 
 # 再実行しても、既存のプロジェクトファイルは上書きしない
 printf 'project-specific\n' > "$PROJECT/.github/copilot-instructions.md"
+printf 'old-guide\n' > "$guide"
+printf 'project-rules\n' > "$PROJECT/AGENTS.md"
 printf 'updated-common\n' > "$SOURCE"
 bash "$SCRIPT" "$SOURCE" "$PROJECT" >/dev/null
+cmp "$SCRIPT_DIR/SUBAGENTS.md" "$guide"
 cmp -s "$SOURCE" "$dest"
 expect_cursor
 grep -qx 'project-specific' "$PROJECT/.github/copilot-instructions.md"
 
+grep -qx 'project-rules' "$PROJECT/AGENTS.md"
 echo "ok"

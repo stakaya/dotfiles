@@ -13,6 +13,7 @@ usage() {
 使い方:
   ./distribute-agents-md.sh [元の共通AGENTS.md] [プロジェクトディレクトリ]
 
+委譲時のみ参照 → ~/.config/agents/SUBAGENTS.md
 共通ルール（ホーム）:
   Claude Code  → ~/.claude/rules/AGENTS.md
   Codex        → ~/.codex/AGENTS.md
@@ -64,7 +65,7 @@ copy_to() {
   local dir
   dir="$(dirname "$dest")"
   mkdir -p "$dir"
-  cp "$SOURCE" "$dest"
+  cp "${2:-$SOURCE}" "$dest"
   echo "共通を書いた: $dest"
 }
 
@@ -99,6 +100,7 @@ place_stub() {
 }
 
 # --- 共通（ホーム） ---
+copy_to "${HOME}/.config/agents/SUBAGENTS.md" "$SCRIPT_DIR/SUBAGENTS.md"
 copy_to "${HOME}/.claude/rules/AGENTS.md"
 copy_to "${HOME}/.codex/AGENTS.md"
 copy_to "${HOME}/.grok/AGENTS.md"
@@ -119,6 +121,7 @@ fi
 
 echo
 echo "配布完了。"
+echo "委譲手順 → ~/.config/agents/SUBAGENTS.md"
 echo "共通:"
 echo "  Claude Code → ~/.claude/rules/AGENTS.md"
 echo "  Codex       → ~/.codex/AGENTS.md"

@@ -7,6 +7,7 @@
 | ファイル | 用途 |
 | --- | --- |
 | `AGENTS.md` | エージェント共通の作業・コミュニケーション・検証ルール |
+| `SUBAGENTS.md` | 親が委譲時だけ読む CLI 手順 |
 | `PROJECT.stub.md` | プロジェクト固有のルールを書き足すためのひな形 |
 | `distribute-agents-md.sh` | 共通ルールをホーム側へコピーし、プロジェクト側に追記用ファイルを配置するスクリプト |
 
@@ -36,6 +37,8 @@ bash ./agents/distribute-agents-md.sh --help
 
 ## 配置先と上書き動作
 
+スクリプトと同じ場所の `SUBAGENTS.md` を毎回 `~/.config/agents/SUBAGENTS.md` に上書きします。委譲を許可する AI サービスはプロジェクトのルールに明記してください。許可が不明なら親が処理します。
+
 スクリプトは共通ルールを次のホーム側ファイルへコピーします。これらは実行のたびに上書きされます。
 
 - Claude Code: `~/.claude/rules/AGENTS.md`
@@ -59,4 +62,6 @@ bash ./agents/distribute-agents-md.sh --help
 - ホーム側の共通ファイルは上書きされるため、実行前に配布元と適用先を確認してください。
 - 配布元ファイルが見つからない場合、または指定したファイルが存在しない場合はエラーで終了します。
 - Claude Code は既存の `CLAUDE.md`、`CLAUDE.local.md`、`.claude/CLAUDE.md` があると、標準設定ではプロジェクトの `AGENTS.md` を読みません。両方を読み込むには Project instructions を `claude-md-and-agents-md` に設定してください。
-- Cursor の User Rules は `~/.cursor/rules` の `.mdc` だけを読みます。スクリプトは共通ルールを `alwaysApply: true` の frontmatter 付きで書きます。設定画面のアカウント同期テキストには書きません。
+- Cursor の User Rules は `~/.cursor/rules` の `.mdc` だけを読みます。スクリプトと同じ場所の `SUBAGENTS.md` を毎回 `~/.config/agents/SUBAGENTS.md` に上書きします。委譲を許可する AI サービスはプロジェクトのルールに明記してください。許可が不明なら親が処理します。
+
+スクリプトは共通ルールを `alwaysApply: true` の frontmatter 付きで書きます。設定画面のアカウント同期テキストには書きません。
