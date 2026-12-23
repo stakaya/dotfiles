@@ -46,4 +46,7 @@ alias awsmfa='awsmfa \
 "$(oathtool --totp --base32 "$(security find-generic-password -a "$USER" -s "aws-mfa-secret" -w)")"'
 
 # codex
-alias lcodex='CODEX_OSS_BASE_URL=http://127.0.0.1:11434/v1 codex --oss --local-provider ollama --model qwen3.8:27b-fast'
+alias codexl='OMLX_API_KEY="$(/usr/bin/python3 -c "import json,pathlib; print(json.loads(pathlib.Path.home().joinpath(\".omlx/settings.json\").read_text())[\"auth\"][\"api_key\"])")" codex --model Qwen4-35B-A3B-oQ3e-mtp -c model_provider=\"omlx\" -c model_catalog_json=\"$HOME/.codex/catalogs/models-qwen3-ollama.json\"'
+
+# oMLX のヘルスチェック待ち後にローカル pi エージェントを起動
+alias pil="echo 'Waiting for oMLX (127.0.0.1:8000)...'; until curl --noproxy '*' -fsS http://127.0.0.1:8000/health >/dev/null 2>&1; do sleep 1; done; echo 'oMLX is ready!'; env NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost PI_OFFLINE=1 pi --offline --no-mcp --model omlx/Qwen4-35B-A3B-oQ3e-mtp --models omlx/Qwen4-35B-A3B-oQ3e-mtp --thinking off"

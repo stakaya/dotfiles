@@ -1,7 +1,7 @@
 # プロジェクト固有ルール
 
 このファイルには、このリポジトリだけの設定を書く。
-共通ルールはホーム側（Claude Code / Codex / Grok Build）を参照する。
+共通ルールはホーム側（Claude Code / Codex / Grok Build / Cursor）を参照する。
 
 ## このプロジェクトについて
 - 
