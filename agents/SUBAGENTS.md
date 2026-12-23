@@ -6,9 +6,10 @@
 
 | CLI | 事前確認 | 実行例（作業先で実行） |
 | --- | --- | --- |
-| agy | `agy usage`、`agy models` | `agy --model gemini-helium-medium --print-timeout 10m --output-format json` |
+| agy | `agy models` | `agy --model gemini-helium-medium --print-timeout 10m --output-format json` |
 | copilot | 失敗時に stderr を確認 | `copilot --model auto --silent --no-ask-user --no-auto-update` |
 | pi | `pi auth check --provider omlx --model omlx/Qwen4-35B-A3B-oQ3e-mtp --json` | `pi --provider omlx --model omlx/Qwen4-35B-A3B-oQ3e-mtp --thinking off --print --mode json --tools read,grep,find,ls` |
+| grok | `grok models` | `grok -p --output-format json` |
 | opencode | `opencode auth list` | `opencode run --standalone --model opencode/big-pickle` |
 | codex | `codex login status` | `codex exec -m gpt-6-luna --sandbox read-only --json -` |
 | claude | `claude auth status` | `claude -p --model haiku --permission-mode dontAsk --output-format json` |
