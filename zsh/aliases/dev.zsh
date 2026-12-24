@@ -38,6 +38,9 @@ alias indocker='docker exec -it `docker ps -a -f status=running --format "{{.Nam
 # UTF-8サポート（-u）と256色対応（-2）を有効化
 alias tmux='tmux -u -2'
 
+# copilot
+alias copilot='copilot --no-ask-user'
+
 # AWS MFA
 # security add-generic-password -a "$USER" -s "aws-mfa-secret" -w "あなたのMFAシークレットキー"
 # security add-generic-password -a "$USER" -s "aws-mfa-arn" -w "arn:aws:iam::123456789012:mfa/あなたのデバイス名"
